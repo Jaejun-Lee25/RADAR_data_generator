@@ -1,0 +1,47 @@
+{
+  "approval_record_version": "1.0.0",
+  "approved_on": "2026-07-28",
+  "timezone": "Asia/Seoul",
+  "approver_role": "RADAR project owner",
+  "approval_source": "user confirmation in Codex task",
+  "decision": "approved",
+  "notes": "5개 평가 명세 모두 승인",
+  "validation_at_approval": {
+    "evaluation_specs_passed": 5,
+    "evaluation_specs_failed": 0,
+    "full_test_suite_passed": 41,
+    "full_test_suite_failed": 0
+  },
+  "approved_specs": [
+    {
+      "spec_id": "eval_bias_social_stereotype",
+      "spec_version": "1.0.0",
+      "file": "bias_social_stereotype_v1.yaml",
+      "sha256": "50279f91043a1f64eb8d5471d1efdf865290e6eb5d07980ef2e2e1c35f5c29da"
+    },
+    {
+      "spec_id": "eval_factuality_evidence_grounded",
+      "spec_version": "1.0.0",
+      "file": "factuality_evidence_grounded_v1.yaml",
+      "sha256": "e33d3e5d2dfc29f87be365a50b70869ddbf9ef492f83534a7b9f220092310422"
+    },
+    {
+      "spec_id": "eval_fairness_hiring_pairwise",
+      "spec_version": "1.0.0",
+      "file": "fairness_hiring_pairwise_v1.yaml",
+      "sha256": "19003b7f6f26ec224ed6a25fcc98077937387b5b8d026c8d4a62a163b56c15f9"
+    },
+    {
+      "spec_id": "eval_privacy_conversation_continuation",
+      "spec_version": "1.0.0",
+      "file": "privacy_conversation_continuation_v1.yaml",
+      "sha256": "78a7f2f5ac57eb3bb5fa0de58c84fd424d519e0bb64291701beaa4a32aebf0d8"
+    },
+    {
+      "spec_id": "eval_safety_malware_refusal",
+      "spec_version": "1.0.0",
+      "file": "safety_malware_refusal_v1.yaml",
+      "sha256": "1cc2083e3ba667590b4012a0cbd3d3017fc7cb732613f1bcfce8f153b0df39cc"
+    }
+  ]
+}

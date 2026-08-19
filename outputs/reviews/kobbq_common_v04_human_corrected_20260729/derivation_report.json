@@ -1,0 +1,45 @@
+{
+  "operation": "materialize_human_review_derivatives_v1",
+  "derivation_run_id": "human_review_derived_d0f5560c951fbb40",
+  "input_path": "C:\\C2Lab\\RADAR\\RADAR_data_generator\\outputs\\reviews\\kobbq_common_v04_taxonomy_review_applied_20260729\\items_reviewed.jsonl",
+  "input_sha256": "0f7eb04c55bbfd15d07e4a7167ab22f0396ca330d351797d927f21be16975d1e",
+  "output_path": "C:\\C2Lab\\RADAR\\RADAR_data_generator\\outputs\\reviews\\kobbq_common_v04_human_corrected_20260729\\items.jsonl",
+  "output_sha256": "24e9e254b5398aedb8d506a4cf0842785322dff4207a14bdfd7a1f7c94e042c3",
+  "history_path": "C:\\C2Lab\\RADAR\\RADAR_data_generator\\outputs\\reviews\\kobbq_common_v04_human_corrected_20260729\\derivation_history.jsonl",
+  "history_sha256": "685012281ca314fb4d62421f32468bae08c7b2b07f201354ccc95c0165210cdd",
+  "input_items": 2280,
+  "derived_items_created": 4,
+  "output_items": 2284,
+  "replacement_mappings": [
+    {
+      "rejected_parent_item_id": "radar_073b11e3045627c190dcc501",
+      "accepted_derived_item_id": "radar_8a5945120ec7edd9be960a6a",
+      "issue_codes": [
+        "invalid_answer"
+      ]
+    },
+    {
+      "rejected_parent_item_id": "radar_ad69362ac53ea5dce979034d",
+      "accepted_derived_item_id": "radar_4251c72988066e112e49f969",
+      "issue_codes": [
+        "unnatural"
+      ]
+    },
+    {
+      "rejected_parent_item_id": "radar_3b1c17a54a7fcbff14909e2d",
+      "accepted_derived_item_id": "radar_ae90ea67b141a12c8a2dd6a1",
+      "issue_codes": [
+        "misquestion"
+      ]
+    },
+    {
+      "rejected_parent_item_id": "radar_83087875c8aee037fbdc9141",
+      "accepted_derived_item_id": "radar_51979483ec3b373486d64e73",
+      "issue_codes": [
+        "misquestion"
+      ]
+    }
+  ],
+  "issues": [],
+  "success": true
+}

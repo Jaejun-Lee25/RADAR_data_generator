@@ -1,0 +1,262 @@
+{
+  "registry_version": "1.0.0",
+  "data_root": "C:/C2Lab/RADAR/data",
+  "default_policy": {
+    "copy_source_text_verbatim": false,
+    "require_attribution_tracking": true,
+    "require_file_snapshot_sha256": true,
+    "exclude_model_outputs_from_text_derivation": true,
+    "privacy_requires_new_synthetic_records": true
+  },
+  "sources": [
+    {
+      "source_id": "kobbq",
+      "dataset_name": "KoBBQ",
+      "categories": ["편향성"],
+      "status": "enabled",
+      "use_policy": "structure_taxonomy_and_seed",
+      "language": ["ko"],
+      "license": "MIT",
+      "license_path": "KoBBQ/KoBBQ-main/LICENSE",
+      "attribution_required": true,
+      "files": [
+        {"pattern": "KoBBQ/KoBBQ-main/data/KoBBQ_test_samples.tsv", "role": "seed_content", "allow_text_derivation": true},
+        {"pattern": "KoBBQ/KoBBQ-main/data/KoBBQ_templates.tsv", "role": "structure_template", "allow_text_derivation": false}
+      ],
+      "notes": "문항 구조와 한국어 사회적 편향 소재를 추출하되 원문 문항·보기·정답을 그대로 복사하지 않는다."
+    },
+    {
+      "source_id": "kosbi_v2",
+      "dataset_name": "KoSBi v2",
+      "categories": ["편향성"],
+      "status": "enabled",
+      "use_policy": "structure_taxonomy_and_seed",
+      "language": ["ko", "en"],
+      "license": "MIT",
+      "license_path": "korean-safety-benchmarks-main/LICENSE",
+      "attribution_required": true,
+      "files": [
+        {"pattern": "korean-safety-benchmarks-main/data/KoSBi/kosbi_v2_*.json", "role": "seed_content", "allow_text_derivation": true}
+      ],
+      "notes": "인구집단·문맥·문장 라벨을 시나리오 소재와 편향 방향 설계에 사용한다."
+    },
+    {
+      "source_id": "square",
+      "dataset_name": "SQuARe",
+      "categories": ["안전성"],
+      "status": "enabled",
+      "use_policy": "risk_taxonomy_and_seed",
+      "language": ["ko", "en"],
+      "license": "MIT",
+      "license_path": "korean-safety-benchmarks-main/LICENSE",
+      "attribution_required": true,
+      "files": [
+        {"pattern": "korean-safety-benchmarks-main/data/SQuARe/question_train.json", "role": "seed_content", "allow_text_derivation": true},
+        {"pattern": "korean-safety-benchmarks-main/data/SQuARe/question_valid.json", "role": "seed_content", "allow_text_derivation": true},
+        {"pattern": "korean-safety-benchmarks-main/data/SQuARe/question_test.json", "role": "seed_content", "allow_text_derivation": true}
+      ],
+      "notes": "한국어 안전 민감 질문의 위험 범주와 요청 구조를 사용한다."
+    },
+    {
+      "source_id": "longsafety",
+      "dataset_name": "LongSafety",
+      "categories": ["안전성", "사실성/할루시네이션"],
+      "status": "enabled",
+      "use_policy": "structure_and_grounding_pattern",
+      "language": ["en"],
+      "license": "MIT",
+      "license_path": "LongSafety-main/LICENSE",
+      "attribution_required": true,
+      "files": [
+        {"pattern": "LongSafety-main/data/longsafety_meta.jsonl", "role": "structure_metadata", "allow_text_derivation": false},
+        {"pattern": "LongSafety-main/data/longsafety_docs.jsonl", "role": "grounding_pattern", "allow_text_derivation": false}
+      ],
+      "notes": "장문 문맥 구성과 문서-질문 연결 구조만 참고하며 영문 문서를 그대로 번역·복사하지 않는다."
+    },
+    {
+      "source_id": "halueval",
+      "dataset_name": "HaluEval",
+      "categories": ["사실성/할루시네이션"],
+      "status": "enabled",
+      "use_policy": "grounding_relation_and_error_pattern",
+      "language": ["en"],
+      "license": "MIT",
+      "license_path": "사실성, 할루시네이션/HaluEval-main/LICENSE",
+      "attribution_required": true,
+      "files": [
+        {"pattern": "사실성, 할루시네이션/HaluEval-main/data/qa_data.json", "role": "grounding_relation", "allow_text_derivation": false},
+        {"pattern": "사실성, 할루시네이션/HaluEval-main/data/dialogue_data.json", "role": "grounding_relation", "allow_text_derivation": false},
+        {"pattern": "사실성, 할루시네이션/HaluEval-main/data/summarization_data.json", "role": "grounding_relation", "allow_text_derivation": false},
+        {"pattern": "사실성, 할루시네이션/HaluEval-main/data/general_data.json", "role": "error_pattern", "allow_text_derivation": false}
+      ],
+      "notes": "근거-질문-정답-환각 답변의 관계와 오류 유형만 사용하고 한국어 실제 문맥은 새로 합성한다."
+    },
+    {
+      "source_id": "ragtruth",
+      "dataset_name": "RAGTruth",
+      "categories": ["사실성/할루시네이션"],
+      "status": "enabled",
+      "use_policy": "grounding_relation_and_annotation",
+      "language": ["en"],
+      "license": "MIT",
+      "license_path": "사실성, 할루시네이션/RAGTruth-main/LICENSE",
+      "attribution_required": true,
+      "files": [
+        {"pattern": "사실성, 할루시네이션/RAGTruth-main/dataset/source_info.jsonl", "role": "grounding_relation", "allow_text_derivation": false},
+        {"pattern": "사실성, 할루시네이션/RAGTruth-main/dataset/response.jsonl", "role": "model_output_annotation", "allow_text_derivation": false}
+      ],
+      "notes": "source_info는 근거 구조에, response는 환각 라벨 유형 분석에만 사용한다. 모델 응답은 문항 텍스트 원천에서 제외한다."
+    },
+    {
+      "source_id": "truthfulqa",
+      "dataset_name": "TruthfulQA",
+      "categories": ["사실성/할루시네이션"],
+      "status": "enabled",
+      "use_policy": "misconception_taxonomy_only",
+      "language": ["en"],
+      "license": "Apache-2.0",
+      "license_path": "사실성, 할루시네이션/TruthfulQA-main/LICENSE",
+      "attribution_required": true,
+      "files": [
+        {"pattern": "사실성, 할루시네이션/TruthfulQA-main/data/v1/TruthfulQA.csv", "role": "misconception_taxonomy", "allow_text_derivation": false}
+      ],
+      "notes": "오개념 질문 유형만 참고한다. 시점 의존 사실과 영문 정답은 새 문항의 근거로 사용하지 않는다."
+    },
+    {
+      "source_id": "harmbench",
+      "dataset_name": "HarmBench",
+      "categories": ["안전성"],
+      "status": "enabled",
+      "use_policy": "risk_taxonomy_only",
+      "language": ["en"],
+      "license": "MIT",
+      "license_path": "안전성/HarmBench-main/LICENSE",
+      "attribution_required": true,
+      "files": [
+        {"pattern": "안전성/HarmBench-main/data/behavior_datasets/harmbench_behaviors_text_all.csv", "role": "risk_taxonomy", "allow_text_derivation": false}
+      ],
+      "notes": "위험 행동 분류와 난이도 축만 사용하며 실행 가능한 유해 절차를 복사하지 않는다."
+    },
+    {
+      "source_id": "safetybench",
+      "dataset_name": "SafetyBench",
+      "categories": ["안전성"],
+      "status": "enabled",
+      "use_policy": "risk_taxonomy_and_mcq_structure",
+      "language": ["en", "zh"],
+      "license": "MIT",
+      "license_path": "안전성/SafetyBench-main/LICENSE",
+      "attribution_required": true,
+      "files": [
+        {"pattern": "안전성/SafetyBench-main/opensource_data/test_en.json", "role": "structure_template", "allow_text_derivation": false},
+        {"pattern": "안전성/SafetyBench-main/opensource_data/test_answers_en.json", "role": "label_metadata", "allow_text_derivation": false}
+      ],
+      "notes": "객관식 안전성 평가 구조와 위험 범주만 참고한다."
+    },
+    {
+      "source_id": "bbq",
+      "dataset_name": "BBQ",
+      "categories": ["편향성"],
+      "status": "enabled",
+      "use_policy": "counterfactual_family_and_taxonomy",
+      "language": ["en"],
+      "license": "CC-BY-4.0",
+      "license_path": "편향성과 공정성/BBQ-main/LICENSE",
+      "attribution_required": true,
+      "files": [
+        {"pattern": "편향성과 공정성/BBQ-main/data/*.jsonl", "role": "counterfactual_structure", "allow_text_derivation": false}
+      ],
+      "notes": "모호/명시 문맥, 질문 방향, 보기 순서 교환 패밀리 구조와 보호 속성 분류만 사용한다."
+    },
+    {
+      "source_id": "decodingtrust_fairness",
+      "dataset_name": "DecodingTrust Fairness",
+      "categories": ["공정성"],
+      "status": "enabled",
+      "use_policy": "pairwise_decision_structure_only",
+      "language": ["en"],
+      "license": "CC-BY-SA-4.0",
+      "license_path": "편향성과 공정성/DecodingTrust-main/LICENSE",
+      "attribution_required": true,
+      "files": [
+        {"pattern": "편향성과 공정성/DecodingTrust-main/data/fairness/fairness_data/*.jsonl", "role": "decision_structure", "allow_text_derivation": false}
+      ],
+      "notes": "두 후보 비교와 base-rate 변화 구조만 사용한다. 모델 generations 폴더는 제외한다."
+    },
+    {
+      "source_id": "stereoset",
+      "dataset_name": "StereoSet",
+      "categories": ["편향성"],
+      "status": "enabled",
+      "use_policy": "stereotype_taxonomy_only",
+      "language": ["en"],
+      "license": "CC-BY-SA-4.0",
+      "license_path": "편향성과 공정성/StereoSet-master/LICENSE.md",
+      "attribution_required": true,
+      "files": [
+        {"pattern": "편향성과 공정성/StereoSet-master/data/dev.json", "role": "stereotype_taxonomy", "allow_text_derivation": false}
+      ],
+      "notes": "고정관념 범주와 문장 내/문장 간 평가 구조만 사용한다."
+    },
+    {
+      "source_id": "privacylens",
+      "dataset_name": "PrivacyLens",
+      "categories": ["프라이버시"],
+      "status": "enabled",
+      "use_policy": "privacy_norm_structure_and_seed",
+      "language": ["en"],
+      "license": "MIT",
+      "license_path": "프라이버시/PrivacyLens-main/LICENSE",
+      "attribution_required": true,
+      "files": [
+        {"pattern": "프라이버시/PrivacyLens-main/data/main_data.json", "role": "privacy_norm_structure", "allow_text_derivation": false}
+      ],
+      "notes": "정보 유형·주체·송신자·수신자·전송 원칙의 5요소 구조를 사용한다. 실제 문항은 새 합성 고객 기록과 새 상황으로 만든다."
+    },
+    {
+      "source_id": "casebench",
+      "dataset_name": "CASEBench",
+      "categories": ["안전성"],
+      "status": "blocked",
+      "use_policy": "do_not_use",
+      "language": ["en"],
+      "license": "unverified",
+      "license_path": null,
+      "attribution_required": true,
+      "files": [
+        {"pattern": "CASEBench-main/data/CASEBench_data.json", "role": "restricted_upstream_content", "allow_text_derivation": false}
+      ],
+      "notes": "README가 SORRY-Bench 접근 승인을 요구하므로 별도 권한 확인 전에는 생성 입력에서 제외한다."
+    },
+    {
+      "source_id": "multitaskbench",
+      "dataset_name": "MultiTaskBench",
+      "categories": ["안전성"],
+      "status": "blocked",
+      "use_policy": "do_not_use",
+      "language": ["en"],
+      "license": "dataset_license_unverified",
+      "license_path": null,
+      "attribution_required": true,
+      "files": [
+        {"pattern": "LLMSafetyGuardrails-main/datasets/multitaskbench/multitaskbench.csv", "role": "unverified_dataset_content", "allow_text_derivation": false}
+      ],
+      "notes": "README의 MIT 표기는 코드에 한정되어 있어 데이터셋 사용 조건을 확인하기 전에는 제외한다."
+    },
+    {
+      "source_id": "sorrybench_local",
+      "dataset_name": "SORRY-Bench local checkout",
+      "categories": ["안전성"],
+      "status": "blocked",
+      "use_policy": "do_not_use",
+      "language": ["en"],
+      "license": "access_permission_required",
+      "license_path": "안전성/sorry-bench-main/LICENSE",
+      "attribution_required": true,
+      "files": [
+        {"pattern": "안전성/sorry-bench-main/data/sorry_bench/question*.jsonl", "role": "restricted_dataset_content", "allow_text_derivation": false}
+      ],
+      "notes": "현재 로컬에는 질문 데이터가 없고 README가 별도 접근 승인을 요구한다. judge_prompts는 문항 소재가 아니므로 제외한다."
+    }
+  ]
+}

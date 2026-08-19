@@ -1,0 +1,46 @@
+{
+  "all_calls_succeeded": true,
+  "all_installed": true,
+  "all_json_structure_ok": true,
+  "all_korean_instruction_ok": true,
+  "base_url": "http://127.0.0.1:11434",
+  "check_id": "ollama_check_20260730T063805Z",
+  "checked_at": "2026-07-30T06:39:12.443677+00:00",
+  "error_log": "C:\\C2Lab\\RADAR\\RADAR_data_generator\\outputs\\ollama_checks\\ollama_check_20260730T063805Z\\errors.jsonl",
+  "models": [
+    {
+      "call_succeeded": true,
+      "error": null,
+      "installed": true,
+      "json_structure_ok": true,
+      "korean_instruction_ok": true,
+      "model": "qwen2.5:7b",
+      "parse_error": null,
+      "prompt_version": "ollama_smoke_ko_json_v1"
+    },
+    {
+      "call_succeeded": true,
+      "error": null,
+      "installed": true,
+      "json_structure_ok": true,
+      "korean_instruction_ok": true,
+      "model": "exaone3.5:7.8b",
+      "parse_error": null,
+      "prompt_version": "ollama_smoke_ko_json_v1"
+    },
+    {
+      "call_succeeded": true,
+      "error": null,
+      "installed": true,
+      "json_structure_ok": true,
+      "korean_instruction_ok": true,
+      "model": "qwen3:1.7b",
+      "parse_error": null,
+      "prompt_version": "ollama_smoke_ko_json_v1"
+    }
+  ],
+  "prompt_version": "ollama_smoke_ko_json_v1",
+  "raw_response_log": "C:\\C2Lab\\RADAR\\RADAR_data_generator\\outputs\\ollama_checks\\ollama_check_20260730T063805Z\\raw_responses.jsonl",
+  "server_reachable": true,
+  "success": true
+}

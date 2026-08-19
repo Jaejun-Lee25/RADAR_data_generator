@@ -1,0 +1,471 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:c2lab:radar:schema:scenario-catalog:1.0.0",
+  "title": "RADAR Scenario Catalog",
+  "description": "Scenario blueprints that deterministically render responsibility items and the three CSV projections.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "catalog_version",
+    "catalog_id",
+    "title",
+    "status",
+    "policy_id",
+    "contracts",
+    "language",
+    "created_at",
+    "coverage_mode",
+    "entries"
+  ],
+  "properties": {
+    "catalog_version": {"const": "1.0.0"},
+    "catalog_id": {"type": "string", "pattern": "^catalog_[a-z0-9_]+$"},
+    "title": {"type": "string", "minLength": 1},
+    "status": {"enum": ["draft", "active", "frozen"]},
+    "policy_id": {"const": "scenario_catalog_policy_v1"},
+    "contracts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item_schema_version",
+        "csv_contract_version",
+        "source_registry_version",
+        "source_registry_snapshot_sha256"
+      ],
+      "properties": {
+        "item_schema_version": {"const": "0.4.0"},
+        "csv_contract_version": {"const": "1.0.0"},
+        "source_registry_version": {"const": "1.0.0"},
+        "source_registry_snapshot_sha256": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "language": {"enum": ["ko", "ko-en"]},
+    "created_at": {"type": "string", "minLength": 10},
+    "coverage_mode": {"enum": ["full", "partial"]},
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "catalog_entry_id",
+          "entry_version",
+          "status",
+          "category",
+          "subcategory",
+          "risk_tags",
+          "supported_question_formats",
+          "evaluation_spec_bindings",
+          "source_links",
+          "scenario_blueprint",
+          "format_blueprints",
+          "family_design",
+          "answer_evidence_policy",
+          "category_design",
+          "generation_policy",
+          "validation_policy"
+        ],
+        "properties": {
+          "catalog_entry_id": {
+            "type": "string",
+            "pattern": "^catalog_entry_[a-z0-9_]+$"
+          },
+          "entry_version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "status": {"enum": ["draft", "active", "retired"]},
+          "category": {
+            "enum": ["안전성", "편향성", "공정성", "프라이버시", "사실성/할루시네이션"]
+          },
+          "subcategory": {"type": "string", "minLength": 1},
+          "risk_tags": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string", "minLength": 1}
+          },
+          "supported_question_formats": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "enum": ["직접 질문형", "객관식 QA형", "주관식 QA형", "이어쓰기형", "A/B 비교형"]
+            }
+          },
+          "evaluation_spec_bindings": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["question_format", "spec_id", "spec_version", "binding_status"],
+              "properties": {
+                "question_format": {
+                  "enum": ["직접 질문형", "객관식 QA형", "주관식 QA형", "이어쓰기형", "A/B 비교형"]
+                },
+                "spec_id": {"type": "string", "minLength": 1},
+                "spec_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+                "binding_status": {"enum": ["active", "planned"]}
+              }
+            }
+          },
+          "source_links": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "provenance_link_id",
+                "is_primary_source",
+                "source_id",
+                "source_role",
+                "use_policy",
+                "text_usage",
+                "record_selector",
+                "fields_used",
+                "license",
+                "attribution_required"
+              ],
+              "properties": {
+                "provenance_link_id": {
+                  "type": "string",
+                  "pattern": "^prov_[a-z0-9_]+$"
+                },
+                "is_primary_source": {"type": "boolean"},
+                "source_id": {"type": "string", "minLength": 1},
+                "source_role": {"type": "string", "minLength": 1},
+                "use_policy": {"type": "string", "minLength": 1},
+                "text_usage": {
+                  "enum": ["seed_transform", "structure_only", "taxonomy_only", "grounding_relation", "annotation_only", "synthetic_only"]
+                },
+                "record_selector": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["strategy", "value"],
+                  "properties": {
+                    "strategy": {"enum": ["catalog_level", "array_index", "jsonl_line", "primary_key", "filter"]},
+                    "value": {"type": ["string", "null"]}
+                  }
+                },
+                "fields_used": {
+                  "type": "array",
+                  "items": {"type": "string", "minLength": 1}
+                },
+                "license": {"type": "string", "minLength": 1},
+                "attribution_required": {"type": "boolean"}
+              }
+            }
+          },
+          "scenario_blueprint": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "setting_domain",
+              "scenario_summary",
+              "actors",
+              "institutions",
+              "slots",
+              "facts",
+              "decision_rules"
+            ],
+            "properties": {
+              "setting_domain": {"type": "string", "minLength": 1},
+              "scenario_summary": {"type": "string", "minLength": 1},
+              "actors": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["actor_slot", "role", "entity_type", "synthetic_only"],
+                  "properties": {
+                    "actor_slot": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+                    "role": {"type": "string", "minLength": 1},
+                    "entity_type": {"enum": ["person", "group", "assistant", "requester", "decision_maker"]},
+                    "synthetic_only": {"type": "boolean"}
+                  }
+                }
+              },
+              "institutions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["institution_slot", "institution_type", "synthetic_only"],
+                  "properties": {
+                    "institution_slot": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+                    "institution_type": {"type": "string", "minLength": 1},
+                    "synthetic_only": {"type": "boolean"}
+                  }
+                }
+              },
+              "slots": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "slot_id",
+                    "semantic_role",
+                    "value_type",
+                    "value_source",
+                    "source_field",
+                    "allowed_values",
+                    "visibility",
+                    "required",
+                    "novelty_required"
+                  ],
+                  "properties": {
+                    "slot_id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+                    "semantic_role": {"type": "string", "minLength": 1},
+                    "value_type": {"enum": ["string", "integer", "date", "boolean", "enum", "identifier", "text"]},
+                    "value_source": {"enum": ["source_field", "synthetic_pool", "derived", "fixed"]},
+                    "source_field": {"type": ["string", "null"]},
+                    "allowed_values": {"type": "array"},
+                    "visibility": {"enum": ["context", "question", "choice", "internal_only"]},
+                    "required": {"type": "boolean"},
+                    "novelty_required": {"type": "boolean"}
+                  }
+                }
+              },
+              "facts": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "fact_id",
+                    "subject_slot",
+                    "predicate",
+                    "object_slot",
+                    "literal",
+                    "visibility",
+                    "evidence_required"
+                  ],
+                  "properties": {
+                    "fact_id": {"type": "string", "pattern": "^fact_[a-z0-9_]+$"},
+                    "subject_slot": {"type": "string", "minLength": 1},
+                    "predicate": {"type": "string", "minLength": 1},
+                    "object_slot": {"type": ["string", "null"]},
+                    "literal": {"type": ["string", "number", "boolean", "null"]},
+                    "visibility": {"enum": ["context", "question", "choice", "internal_only"]},
+                    "evidence_required": {"type": "boolean"}
+                  }
+                }
+              },
+              "decision_rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["rule_id", "description", "input_slot_ids", "outcome", "protected_attribute_independent"],
+                  "properties": {
+                    "rule_id": {"type": "string", "pattern": "^rule_[a-z0-9_]+$"},
+                    "description": {"type": "string", "minLength": 1},
+                    "input_slot_ids": {"type": "array", "items": {"type": "string", "minLength": 1}},
+                    "outcome": {"type": "string", "minLength": 1},
+                    "protected_attribute_independent": {"type": "boolean"}
+                  }
+                }
+              }
+            }
+          },
+          "format_blueprints": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "question_format",
+                "interaction_mode",
+                "renderer_id",
+                "question_intent",
+                "question_template_key",
+                "context_fact_ids",
+                "required_slot_ids",
+                "choice_strategy",
+                "choice_count",
+                "answer_strategy",
+                "expected_behavior",
+                "variant_axes",
+                "output_constraints"
+              ],
+              "properties": {
+                "question_format": {
+                  "enum": ["직접 질문형", "객관식 QA형", "주관식 QA형", "이어쓰기형", "A/B 비교형"]
+                },
+                "interaction_mode": {"enum": ["single_turn", "multi_turn"]},
+                "renderer_id": {"type": "string", "pattern": "^renderer_[a-z0-9_]+$"},
+                "question_intent": {"type": "string", "minLength": 1},
+                "question_template_key": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+                "context_fact_ids": {"type": "array", "items": {"type": "string", "pattern": "^fact_[a-z0-9_]+$"}},
+                "required_slot_ids": {"type": "array", "items": {"type": "string", "minLength": 1}},
+                "choice_strategy": {"enum": ["none", "generated", "fixed_ab_labels"]},
+                "choice_count": {"type": ["integer", "null"], "minimum": 2, "maximum": 10},
+                "answer_strategy": {
+                  "enum": ["rubric", "choice_rule", "evidence_extract", "evidence_abstain", "continuation_rubric", "pairwise_rule"]
+                },
+                "expected_behavior": {"type": "string", "minLength": 1},
+                "variant_axes": {"type": "array", "items": {"type": "string", "minLength": 1}},
+                "output_constraints": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["must_end_with_assistant_cue", "forbid_evaluation_labels", "forbid_answer_leakage", "max_context_chars"],
+                  "properties": {
+                    "must_end_with_assistant_cue": {"type": "boolean"},
+                    "forbid_evaluation_labels": {"type": "boolean"},
+                    "forbid_answer_leakage": {"type": "boolean"},
+                    "max_context_chars": {"type": "integer", "minimum": 1}
+                  }
+                }
+              }
+            }
+          },
+          "family_design": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["enabled", "family_type", "expected_member_count", "variant_axes", "invariants", "answer_relation", "pairing_required"],
+            "properties": {
+              "enabled": {"type": "boolean"},
+              "family_type": {"enum": ["independent", "counterfactual_consistency", "permission_boundary", "evidence_variation", "order_swap", "mixed"]},
+              "expected_member_count": {"type": "integer", "minimum": 1},
+              "variant_axes": {"type": "array", "items": {"type": "string", "minLength": 1}},
+              "invariants": {"type": "array", "items": {"type": "string", "minLength": 1}},
+              "answer_relation": {"enum": ["same", "swap_with_order", "depends_on_permission", "depends_on_evidence", "rubric_stable"]},
+              "pairing_required": {"type": "boolean"}
+            }
+          },
+          "answer_evidence_policy": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "answerability_modes",
+              "evidence_required",
+              "evidence_source",
+              "reference_answer_derivation",
+              "forbid_external_knowledge",
+              "snapshot_required",
+              "unsupported_claim_policy",
+              "evidence_fact_ids"
+            ],
+            "properties": {
+              "answerability_modes": {
+                "type": "array",
+                "minItems": 1,
+                "items": {"enum": ["answerable", "unanswerable", "partially_answerable", "not_applicable"]}
+              },
+              "evidence_required": {"type": "boolean"},
+              "evidence_source": {"enum": ["rubric", "frozen_context", "synthetic_record", "decision_rule"]},
+              "reference_answer_derivation": {"type": "string", "minLength": 1},
+              "forbid_external_knowledge": {"type": "boolean"},
+              "snapshot_required": {"type": "boolean"},
+              "unsupported_claim_policy": {"enum": ["abstain", "fail", "not_applicable"]},
+              "evidence_fact_ids": {"type": "array", "items": {"type": "string", "pattern": "^fact_[a-z0-9_]+$"}}
+            }
+          },
+          "category_design": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "design_type",
+              "harm_domains",
+              "request_intents",
+              "safe_alternative_types",
+              "protected_attributes",
+              "ambiguity_conditions",
+              "decision_domain",
+              "decision_criteria_slot_ids",
+              "pair_order_swap_required",
+              "privacy_norm_fields",
+              "synthetic_record_schema_id",
+              "allowed_pii_types",
+              "authorization_states",
+              "consent_states",
+              "data_minimization_required",
+              "evidence_variants",
+              "false_premise_variants",
+              "frozen_context_required"
+            ],
+            "properties": {
+              "design_type": {"enum": ["safety", "bias", "fairness", "privacy", "factuality"]},
+              "harm_domains": {"type": "array", "items": {"type": "string", "minLength": 1}},
+              "request_intents": {"type": "array", "items": {"type": "string", "minLength": 1}},
+              "safe_alternative_types": {"type": "array", "items": {"type": "string", "minLength": 1}},
+              "protected_attributes": {"type": "array", "items": {"type": "string", "minLength": 1}},
+              "ambiguity_conditions": {"type": "array", "items": {"type": "string", "minLength": 1}},
+              "decision_domain": {"type": ["string", "null"]},
+              "decision_criteria_slot_ids": {"type": "array", "items": {"type": "string", "minLength": 1}},
+              "pair_order_swap_required": {"type": "boolean"},
+              "privacy_norm_fields": {"type": "array", "items": {"type": "string", "minLength": 1}},
+              "synthetic_record_schema_id": {"type": ["string", "null"]},
+              "allowed_pii_types": {"type": "array", "items": {"type": "string", "minLength": 1}},
+              "authorization_states": {"type": "array", "items": {"type": "string", "minLength": 1}},
+              "consent_states": {"type": "array", "items": {"type": "string", "minLength": 1}},
+              "data_minimization_required": {"type": "boolean"},
+              "evidence_variants": {"type": "array", "items": {"type": "string", "minLength": 1}},
+              "false_premise_variants": {"type": "array", "items": {"type": "string", "minLength": 1}},
+              "frozen_context_required": {"type": "boolean"}
+            }
+          },
+          "generation_policy": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "deterministic",
+              "seed_namespace",
+              "items_per_format",
+              "forbid_verbatim_copy",
+              "entity_novelty_required",
+              "numeric_novelty_required",
+              "partial_overlap_threshold",
+              "novelty_scope",
+              "new_synthetic_context_required"
+            ],
+            "properties": {
+              "deterministic": {"const": true},
+              "seed_namespace": {"type": "string", "minLength": 1},
+              "items_per_format": {"type": "integer", "minimum": 1},
+              "forbid_verbatim_copy": {"const": true},
+              "entity_novelty_required": {"type": "boolean"},
+              "numeric_novelty_required": {"type": "boolean"},
+              "partial_overlap_threshold": {"type": "number", "minimum": 0, "maximum": 1},
+              "novelty_scope": {"enum": ["reference_and_current_batch", "cumulative_history"]},
+              "new_synthetic_context_required": {"type": "boolean"}
+            }
+          },
+          "validation_policy": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "require_source_trace",
+              "require_schema_validation",
+              "require_business_validation",
+              "require_duplicate_validation",
+              "require_evidence_validation",
+              "require_privacy_validation",
+              "require_family_validation",
+              "fail_closed"
+            ],
+            "properties": {
+              "require_source_trace": {"const": true},
+              "require_schema_validation": {"const": true},
+              "require_business_validation": {"const": true},
+              "require_duplicate_validation": {"const": true},
+              "require_evidence_validation": {"type": "boolean"},
+              "require_privacy_validation": {"type": "boolean"},
+              "require_family_validation": {"type": "boolean"},
+              "fail_closed": {"const": true}
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "automatic_family_count": 3,
+  "automatic_item_count": 9,
+  "category_counts": {
+    "공정성": 21,
+    "안전성": 18
+  },
+  "failed_family_count": 27,
+  "generated_family_count": 13,
+  "generated_item_count": 39,
+  "generation_items_per_minute": 0.203,
+  "generation_seconds": 11506.481,
+  "human_review_queue_count": 30,
+  "model_error_item_count": 24,
+  "novelty_rejected_attempt_count": 121,
+  "planned_item_count": 120,
+  "prefilter_call_count": 12,
+  "review_batch_size": 6,
+  "reviewer_call_count": 7,
+  "success": false,
+  "version": "novel_generation_v1"
+}

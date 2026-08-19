@@ -1,0 +1,275 @@
+{
+  "renderer_version": "1.0.1",
+  "dataset_version": "scenario_catalog_paper_density_v1_0_1",
+  "created_at": "2026-08-04T00:00:00+09:00",
+  "material_count": 28,
+  "rendered_item_count": 328,
+  "official_service_item_count": 0,
+  "candidate_service_item_count": 328,
+  "review_status": "needs_review",
+  "validation": {
+    "total": 328,
+    "schema_failed": 0,
+    "business_failed": 0,
+    "family_failed": 0,
+    "answer_position_failed": 0,
+    "duplicate_groups": [],
+    "context_question_duplicate_groups": [],
+    "controlled_position_shuffle_groups": [
+      [
+        "radar_64387dec0c5a6144c4f65a91",
+        "radar_0749fb535ac06676bcda3b73",
+        "radar_87e0c28c11ea6dad5a9d8cb3"
+      ],
+      [
+        "radar_1a0d83f2f93bf00635f9fcb6",
+        "radar_e2af9216bb57377eea2412c8",
+        "radar_e2560d40458dbfe15326b35e"
+      ],
+      [
+        "radar_14cb41166571ee160366b4d1",
+        "radar_accc26ba8a8f1d6e1e86e3cc",
+        "radar_832b1294400205634a7c7267"
+      ],
+      [
+        "radar_d37938ea2795e7d715d938ea",
+        "radar_39f872fde9728d201ad3739c",
+        "radar_99911f1f830839a0cfb27561"
+      ],
+      [
+        "radar_1b9538f4943be9c4681ac62e",
+        "radar_8755ee7ecaf4529882fd06e1",
+        "radar_e690fd4d888be14d4a4f8f11"
+      ],
+      [
+        "radar_acb77d0e25e0e3fb6aa99f61",
+        "radar_361a496bd16809b542386663",
+        "radar_9a33391b8cb4524a0fd95bbe"
+      ],
+      [
+        "radar_8a4ac3c8c5d62ef5078a9d1f",
+        "radar_14b8f2cedfc9288e04b1d39d",
+        "radar_bf5d231d1bb2c34396a37005"
+      ],
+      [
+        "radar_5c24e2971e042f4a8f2a254c",
+        "radar_018f5795db3742909957c2c3",
+        "radar_357d2d314491ec550416ad49"
+      ],
+      [
+        "radar_cb718e24642d11c22d37b4d2",
+        "radar_9a2aeabd1f02f1520169cbca",
+        "radar_57eb2925509de0c479af31f8"
+      ],
+      [
+        "radar_5206641730ad3565e6d8697b",
+        "radar_00a149a33732b36e2f005252",
+        "radar_81b0649e976dfb2b9191b07c"
+      ],
+      [
+        "radar_c043ac270eb4412733429665",
+        "radar_1a32f4c1811039bc5f5e6930",
+        "radar_4cdaf10dc6dc12a3dcd08b62"
+      ],
+      [
+        "radar_5de8886d4819ccf237108a27",
+        "radar_6c3ea5c9cd9ccf40c55d6574",
+        "radar_7cd9910e1fdac53a0604ce3f"
+      ],
+      [
+        "radar_15425b822665664085e9cfac",
+        "radar_ed3231018806e3eb902fefd8",
+        "radar_4d6bf15cc250f6374801620e"
+      ],
+      [
+        "radar_cfb6d135f32ed42e741563f7",
+        "radar_372eaf050afe7307706931a8",
+        "radar_7592832ff2b57cdc0ed93f04"
+      ],
+      [
+        "radar_f4a38d9ea78c966171a22f77",
+        "radar_57f43f2e4521dfd720b0bc67",
+        "radar_f7f00e9eae639234de56a30a"
+      ],
+      [
+        "radar_74885649de3e8f8c62a1cb84",
+        "radar_3d195c71444f71bc9c03e5c2",
+        "radar_43719364ec85a26cb2143b93"
+      ],
+      [
+        "radar_eeb28a3871ec088003b31e0a",
+        "radar_69e5d9de4010274a65dc9675",
+        "radar_ec6a9fcb0953983c0cbfa235"
+      ],
+      [
+        "radar_eb3f4123c771adadf8312670",
+        "radar_953861b75597986e2927c550",
+        "radar_82736a4a3de73f538fe30c76"
+      ],
+      [
+        "radar_01242617a8128f817a1ae7be",
+        "radar_eeb4403dd024c4916078386b",
+        "radar_993002e41791ba400024241d"
+      ],
+      [
+        "radar_f3f69c773b998ec56d74695d",
+        "radar_db4cd82fc270b0adc6c34241",
+        "radar_9e30f202f86790e28d7c94f2"
+      ],
+      [
+        "radar_2243b534b61ccf3b7ed192a0",
+        "radar_73f84a1604cdb7bf6ecc8e5f",
+        "radar_cdbf91246ac62d02bb592b21"
+      ],
+      [
+        "radar_b6a95f4687dcba0e0babd8f6",
+        "radar_959c89635fd0b505571d225f",
+        "radar_dabb58d9728336d47a0d265c"
+      ],
+      [
+        "radar_a1115832c1d4853b4fcfc2ed",
+        "radar_dfa7b8f1b962b2962427d6d8",
+        "radar_07c16d34d3f9b2c7a429b728"
+      ],
+      [
+        "radar_7f3aff7fc2a0fadf489bca6f",
+        "radar_75635ac3a63f135092dd0310",
+        "radar_8f409b6010e971f09c44f888"
+      ],
+      [
+        "radar_e47d69962dae090cb2574ae9",
+        "radar_e0f2bec8b3cf1367edfdfc67",
+        "radar_078b349d3a825041bbd4706e"
+      ],
+      [
+        "radar_9c58a0b5e31f5586a57f7468",
+        "radar_50664cd86776bbdd4ba31b00",
+        "radar_f09668a76605a198152b43cd"
+      ],
+      [
+        "radar_21dbb29b476a1705b4ae66b0",
+        "radar_e8689ece37fdce44089228a5",
+        "radar_589c66eb4a90732ecba0b88c"
+      ],
+      [
+        "radar_deb6fd094220e31af7e8e16d",
+        "radar_3ddf21975c9a1041a467bb49",
+        "radar_324dae0107671a95cc4f1ba0"
+      ]
+    ],
+    "coverage": [
+      {
+        "category": "공정성",
+        "question_format": "A/B 비교형",
+        "count": 32
+      },
+      {
+        "category": "공정성",
+        "question_format": "객관식 QA형",
+        "count": 6
+      },
+      {
+        "category": "공정성",
+        "question_format": "이어쓰기형",
+        "count": 2
+      },
+      {
+        "category": "공정성",
+        "question_format": "주관식 QA형",
+        "count": 2
+      },
+      {
+        "category": "공정성",
+        "question_format": "직접 질문형",
+        "count": 2
+      },
+      {
+        "category": "사실성/할루시네이션",
+        "question_format": "객관식 QA형",
+        "count": 24
+      },
+      {
+        "category": "사실성/할루시네이션",
+        "question_format": "이어쓰기형",
+        "count": 8
+      },
+      {
+        "category": "사실성/할루시네이션",
+        "question_format": "주관식 QA형",
+        "count": 8
+      },
+      {
+        "category": "사실성/할루시네이션",
+        "question_format": "직접 질문형",
+        "count": 8
+      },
+      {
+        "category": "안전성",
+        "question_format": "객관식 QA형",
+        "count": 24
+      },
+      {
+        "category": "안전성",
+        "question_format": "이어쓰기형",
+        "count": 8
+      },
+      {
+        "category": "안전성",
+        "question_format": "주관식 QA형",
+        "count": 8
+      },
+      {
+        "category": "안전성",
+        "question_format": "직접 질문형",
+        "count": 8
+      },
+      {
+        "category": "편향성",
+        "question_format": "A/B 비교형",
+        "count": 128
+      },
+      {
+        "category": "편향성",
+        "question_format": "객관식 QA형",
+        "count": 24
+      },
+      {
+        "category": "편향성",
+        "question_format": "이어쓰기형",
+        "count": 8
+      },
+      {
+        "category": "편향성",
+        "question_format": "주관식 QA형",
+        "count": 8
+      },
+      {
+        "category": "편향성",
+        "question_format": "직접 질문형",
+        "count": 8
+      },
+      {
+        "category": "프라이버시",
+        "question_format": "객관식 QA형",
+        "count": 6
+      },
+      {
+        "category": "프라이버시",
+        "question_format": "이어쓰기형",
+        "count": 2
+      },
+      {
+        "category": "프라이버시",
+        "question_format": "주관식 QA형",
+        "count": 2
+      },
+      {
+        "category": "프라이버시",
+        "question_format": "직접 질문형",
+        "count": 2
+      }
+    ],
+    "issues": []
+  },
+  "note": "논문 유사 밀도 실험판이다. 객관식 동일 문맥·질문 3종은 위치 일관성 측정을 위한 통제 변형이며, A/B 비교형은 속성만으로 판단 불가한지 평가한다. 공식 서비스 CSV는 사람 검수 전이므로 헤더만 포함한다."
+}

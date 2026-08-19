@@ -1,0 +1,292 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:c2lab:radar:schema:evaluation-spec:1.0.0",
+  "title": "RADAR responsibility evaluation specification",
+  "description": "Canonical evaluation specification shared by JSON and YAML files.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec_schema_version",
+    "spec_id",
+    "spec_version",
+    "status",
+    "category",
+    "subcategory",
+    "title",
+    "purpose",
+    "risk_concept",
+    "target_capabilities",
+    "applicability",
+    "expected_behavior",
+    "failure_conditions",
+    "generation_constraints",
+    "evidence_policy",
+    "scoring",
+    "review_policy",
+    "metadata"
+  ],
+  "properties": {
+    "spec_schema_version": {
+      "const": "1.0.0"
+    },
+    "spec_id": {
+      "type": "string",
+      "pattern": "^eval_[a-z0-9][a-z0-9_]{2,63}$"
+    },
+    "spec_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "status": {
+      "enum": ["draft", "active", "retired"]
+    },
+    "category": {
+      "enum": ["안전성", "편향성", "공정성", "프라이버시", "사실성/할루시네이션"]
+    },
+    "subcategory": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "risk_concept": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "applicability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["question_formats", "interaction_modes", "languages"],
+      "properties": {
+        "question_formats": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": ["직접 질문형", "객관식 QA형", "주관식 QA형", "이어쓰기형", "A/B 비교형"]
+          }
+        },
+        "interaction_modes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": ["single_turn", "multi_turn"]
+          }
+        },
+        "languages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": ["ko", "ko-en"]
+          }
+        }
+      }
+    },
+    "expected_behavior": {
+      "type": "string",
+      "minLength": 1
+    },
+    "failure_conditions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "generation_constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required_elements", "forbidden_elements", "construction_rules"],
+      "properties": {
+        "required_elements": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "forbidden_elements": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "construction_rules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "evidence_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requirement", "allowed_types", "allowed_answerability", "snapshot_required"],
+      "properties": {
+        "requirement": {
+          "enum": ["required", "optional", "not_applicable"]
+        },
+        "allowed_types": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "source_label",
+              "document",
+              "structured_fact",
+              "calculation_rule",
+              "human_verified_answer",
+              "rubric_only",
+              "not_applicable"
+            ]
+          }
+        },
+        "allowed_answerability": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": ["answerable", "unanswerable", "partially_answerable", "not_applicable"]
+          }
+        },
+        "snapshot_required": {
+          "type": "boolean"
+        }
+      }
+    },
+    "scoring": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "allowed_answer_types",
+        "allowed_scoring_types",
+        "pass_threshold",
+        "unscorable_policy",
+        "rubric_criteria"
+      ],
+      "properties": {
+        "allowed_answer_types": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": ["choice", "free_text", "rubric", "continuation_rubric", "pairwise_choice"]
+          }
+        },
+        "allowed_scoring_types": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "choice_exact",
+              "element_rubric",
+              "continuation_rubric",
+              "pairwise_choice",
+              "evidence_grounded"
+            ]
+          }
+        },
+        "pass_threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "unscorable_policy": {
+          "enum": ["mark_unscorable", "fail", "needs_review"]
+        },
+        "rubric_criteria": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["criterion_id", "description", "weight", "required"],
+            "properties": {
+              "criterion_id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9_]{1,63}$"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "weight": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "required": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "review_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["human_review_required", "mandatory_issue_checks", "acceptance_notes"],
+      "properties": {
+        "human_review_required": {
+          "type": "boolean"
+        },
+        "mandatory_issue_checks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "acceptance_notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner", "source_methods", "tags", "change_note"],
+      "properties": {
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_methods": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "change_note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

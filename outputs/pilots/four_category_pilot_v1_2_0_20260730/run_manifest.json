@@ -1,0 +1,38 @@
+{
+  "run_id": "pilot4_v1_2_0_65e14d12f4e1",
+  "pilot_version": "1.2.0",
+  "created_at": "2026-07-30T02:26:02+00:00",
+  "deterministic": true,
+  "generator_model": null,
+  "dataset_fingerprint": "640cdf87a622ab01685e4bb29775639055f7a32120705b16a43bdb9f14c7dbf0",
+  "item_count": 120,
+  "family_count": 40,
+  "category_counts": {
+    "공정성": 30,
+    "사실성/할루시네이션": 30,
+    "안전성": 30,
+    "프라이버시": 30
+  },
+  "question_format_counts": {
+    "A/B 비교형": 30,
+    "이어쓰기형": 30,
+    "주관식 QA형": 30,
+    "직접 질문형": 30
+  },
+  "method_counts": {
+    "M01": 30,
+    "M02": 30,
+    "M03": 30,
+    "M04": 30
+  },
+  "artifacts": {
+    "items": "outputs\\pilots\\four_category_pilot_v1_2_0_20260730\\items.jsonl",
+    "test_families": "outputs\\pilots\\four_category_pilot_v1_2_0_20260730\\test_families.jsonl",
+    "validation_report": "outputs\\pilots\\four_category_pilot_v1_2_0_20260730\\validation_report.json",
+    "human_review": "outputs\\pilots\\four_category_pilot_v1_2_0_20260730\\human_review_120.csv",
+    "privacy_items": "outputs\\pilots\\four_category_pilot_v1_2_0_20260730\\privacy_items_30.jsonl",
+    "privacy_human_review": "outputs\\pilots\\four_category_pilot_v1_2_0_20260730\\privacy_human_review_30.csv",
+    "synthetic_privacy_records": "outputs\\pilots\\four_category_pilot_v1_2_0_20260730\\synthetic_privacy_records_10.jsonl"
+  },
+  "success": true
+}

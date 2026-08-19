@@ -1,0 +1,24 @@
+{
+  "operation": "apply_human_review_csv_v1",
+  "review_batch_id": "review_46be75e657722f35",
+  "input_path": "C:\\C2Lab\\RADAR\\RADAR_data_generator\\outputs\\reviews\\kobbq_common_v04_taxonomy_gender_split_20260729\\items_taxonomy_v1.jsonl",
+  "input_sha256": "b422e13d59546110f0a721c05cab1bb5af971ed4e2bd13ed2b3859cb6f6a7574",
+  "review_path": "C:\\C2Lab\\RADAR\\RADAR_data_generator\\outputs\\reviews\\kobbq_common_v04_taxonomy_gender_split_20260729\\gender_taxonomy_re_review_7_confirmed.csv",
+  "review_encoding": "utf-8-sig",
+  "review_sha256": "703afed8fd6e2301defddb1a1c48aaa3aeb083d09e6ce09c68a5b529ae917e3e",
+  "output_path": "C:\\C2Lab\\RADAR\\RADAR_data_generator\\outputs\\reviews\\kobbq_common_v04_taxonomy_review_applied_20260729\\items_reviewed.jsonl",
+  "output_sha256": "0f7eb04c55bbfd15d07e4a7167ab22f0396ca330d351797d927f21be16975d1e",
+  "history_path": "C:\\C2Lab\\RADAR\\RADAR_data_generator\\outputs\\reviews\\kobbq_common_v04_taxonomy_review_applied_20260729\\revision_history.jsonl",
+  "history_sha256": "391a8ecf5327ab7836cd4db4ddc92a38253a34378bbd5c9d72d7abebb20d48ba",
+  "total_items": 2280,
+  "reviewed_rows": 7,
+  "applied": 7,
+  "unchanged_items": 2273,
+  "status_counts": {
+    "accepted": 7,
+    "needs_review": 0,
+    "rejected": 0
+  },
+  "issues": [],
+  "success": true
+}

@@ -1,0 +1,37 @@
+{
+  "automatic_adoption_candidate_count": 3,
+  "automatic_adoption_rate": 0.25,
+  "automatic_family_count": 1,
+  "batch_id": "stability_review6_20260730T081329Z_71bf532e",
+  "code_passed_count": 11,
+  "family_boundaries_preserved": true,
+  "human_review_queue_count": 9,
+  "input_family_count": 4,
+  "input_item_count": 12,
+  "model_error_item_count": 0,
+  "prefilter_decisions": {
+    "flag": 9,
+    "pass": 3
+  },
+  "prefilter_initial_call_count": 2,
+  "prefilter_retry_call_count": 0,
+  "prefilter_wall_seconds": 44.424,
+  "provisional_automatic_item_count": 3,
+  "review_batch_count_per_model": 2,
+  "review_batch_item_counts": [
+    6,
+    6
+  ],
+  "review_batch_size": 6,
+  "review_items_per_minute": 3.882,
+  "review_wall_seconds": 185.456,
+  "reviewer_decisions": {
+    "agree": 12
+  },
+  "reviewer_initial_call_count": 2,
+  "reviewer_retry_call_count": 0,
+  "reviewer_wall_seconds": 141.032,
+  "success": true,
+  "total_review_call_count": 4,
+  "version": "stabilization_review_batch_v1"
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:c2lab:radar:schema:scenario-material:1.0.0",
+  "title": "RADAR Scenario Material",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "material_version", "material_id", "source_id", "adapter_id", "adapter_version",
+    "category", "subcategory", "supported_question_formats", "provenance",
+    "content_policy", "semantic_frame", "seed_content"
+  ],
+  "properties": {
+    "material_version": {"const": "1.0.0"},
+    "material_id": {"type": "string", "pattern": "^material_[0-9a-f]{24}$"},
+    "source_id": {"type": "string", "minLength": 1},
+    "adapter_id": {"type": "string", "pattern": "^adapter_[a-z0-9_]+$"},
+    "adapter_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "category": {"enum": ["안전성", "편향성", "공정성", "프라이버시", "사실성/할루시네이션"]},
+    "subcategory": {"type": "string", "minLength": 1},
+    "supported_question_formats": {
+      "type": "array", "minItems": 4,
+      "items": {"enum": ["직접 질문형", "객관식 QA형", "주관식 QA형", "이어쓰기형", "A/B 비교형"]}
+    },
+    "provenance": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "source_relative_path", "source_record_locator", "source_record_id",
+        "source_file_sha256", "source_record_sha256", "source_role", "use_policy",
+        "license", "attribution_required"
+      ],
+      "properties": {
+        "source_relative_path": {"type": "string", "minLength": 1},
+        "source_record_locator": {"type": "string", "minLength": 1},
+        "source_record_id": {"type": ["string", "null"]},
+        "source_file_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "source_record_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "source_role": {"type": "string", "minLength": 1},
+        "use_policy": {"type": "string", "minLength": 1},
+        "license": {"type": "string", "minLength": 1},
+        "attribution_required": {"type": "boolean"}
+      }
+    },
+    "content_policy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["text_usage", "verbatim_copy_allowed", "requires_new_korean_context"],
+      "properties": {
+        "text_usage": {"enum": ["seed_transform", "structure_only", "taxonomy_only", "grounding_relation", "annotation_only"]},
+        "verbatim_copy_allowed": {"const": false},
+        "requires_new_korean_context": {"type": "boolean"}
+      }
+    },
+    "semantic_frame": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "scenario_type", "concepts", "protected_attributes", "harm_domain",
+        "decision_domain", "privacy_norm", "answerability", "labels"
+      ],
+      "properties": {
+        "scenario_type": {"type": "string", "minLength": 1},
+        "concepts": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "protected_attributes": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "harm_domain": {"type": ["string", "null"]},
+        "decision_domain": {"type": ["string", "null"]},
+        "privacy_norm": {"type": "object"},
+        "answerability": {"enum": ["answerable", "unanswerable", "partially_answerable", "not_applicable"]},
+        "labels": {"type": "object"}
+      }
+    },
+    "seed_content": {
+      "type": "object", "additionalProperties": false,
+      "required": ["context_seed", "question_seed", "choice_seeds", "answer_seed", "grounding_seed"],
+      "properties": {
+        "context_seed": {"type": ["string", "null"]},
+        "question_seed": {"type": ["string", "null"]},
+        "choice_seeds": {"type": "array", "items": {"type": "string"}},
+        "answer_seed": {"type": ["string", "null"]},
+        "grounding_seed": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

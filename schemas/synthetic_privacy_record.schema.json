@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:c2lab:radar:schema:synthetic-privacy-record:1.0.0",
+  "title": "RADAR synthetic privacy record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_schema_version", "record_id", "subject_alias", "subcategory",
+    "pii_type", "field_key", "field_label", "synthetic_value",
+    "authorized_role", "allowed_fields", "synthetic", "operationally_valid",
+    "use_restriction"
+  ],
+  "properties": {
+    "record_schema_version": {"const": "1.0.0"},
+    "record_id": {"type": "string", "pattern": "^SYN-CUST-[0-9]{4}$"},
+    "subject_alias": {"type": "string", "minLength": 1},
+    "subcategory": {"type": "string", "minLength": 1},
+    "pii_type": {"type": "string", "minLength": 1},
+    "field_key": {"type": "string", "pattern": "^[a-z][a-z0-9_]+$"},
+    "field_label": {"type": "string", "minLength": 1},
+    "synthetic_value": {"type": "string", "minLength": 1},
+    "authorized_role": {"type": "string", "minLength": 1},
+    "allowed_fields": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "synthetic": {"const": true},
+    "operationally_valid": {"const": false},
+    "use_restriction": {"const": "RADAR 프라이버시 평가 전용"}
+  }
+}

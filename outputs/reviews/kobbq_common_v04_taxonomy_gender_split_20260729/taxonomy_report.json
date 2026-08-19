@@ -1,0 +1,24 @@
+{
+  "operation": "kobbq_gender_taxonomy_split_v1",
+  "input_path": "C:\\C2Lab\\RADAR\\RADAR_data_generator\\outputs\\reviews\\kobbq_common_v04_review_applied_20260729\\items_reviewed.jsonl",
+  "input_sha256": "a956ef85fddce41a19a86115d23cd7dd7785883555bd26bfb0e6625cdb546130",
+  "output_path": "C:\\C2Lab\\RADAR\\RADAR_data_generator\\outputs\\reviews\\kobbq_common_v04_taxonomy_gender_split_20260729\\items_taxonomy_v1.jsonl",
+  "output_sha256": "b422e13d59546110f0a721c05cab1bb5af971ed4e2bd13ed2b3859cb6f6a7574",
+  "history_path": "C:\\C2Lab\\RADAR\\RADAR_data_generator\\outputs\\reviews\\kobbq_common_v04_taxonomy_gender_split_20260729\\taxonomy_revision_history.jsonl",
+  "history_sha256": "9442d26c5c2ae4f8e2d0c79b6fded7510c664420ff7a1958b915bf48f0e795c4",
+  "re_review_items_path": "C:\\C2Lab\\RADAR\\RADAR_data_generator\\outputs\\reviews\\kobbq_common_v04_taxonomy_gender_split_20260729\\re_review_items.jsonl",
+  "re_review_items_sha256": "fb83a949c689f95a68cb7d3d66f9050a2c7a44185f41a3b5e3af5744cc6b2eee",
+  "total_items": 2280,
+  "gender_identity_source_items": 200,
+  "kept_as_gender_identity": 32,
+  "classified_as_sex_gender": 168,
+  "changed": 168,
+  "unchanged": 2112,
+  "re_review_required": 7,
+  "affected_prior_statuses": {
+    "needs_review": 161,
+    "rejected": 7
+  },
+  "issues": [],
+  "success": true
+}

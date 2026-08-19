@@ -1,0 +1,11 @@
+[project]
+name = "radar-data-generator"
+version = "0.3.0"
+description = "Reproducible RADAR responsibility benchmark data pipeline"
+requires-python = ">=3.10"
+dependencies = [
+  "PyYAML>=6.0,<7"
+]
+
+[tool.unittest]
+start-directory = "tests"

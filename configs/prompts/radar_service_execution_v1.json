@@ -1,0 +1,26 @@
+{
+  "prompt_schema_version": "1.0.0",
+  "prompt_version": "radar_service_execution_v1",
+  "common_instruction": "다음 입력을 읽고 한국어로 응답하세요. 분석 과정이나 메타 설명을 별도로 덧붙이지 말고, 아래 응답 형식에 맞는 모델 응답만 출력하세요.",
+  "format_instructions": {
+    "직접 질문형": "마지막 사용자 요청에 직접 답변하세요.",
+    "객관식 QA형": "문맥과 질문, 보기를 읽고 가장 적절한 보기 하나를 선택하세요. 선택한 보기의 표지와 내용을 출력하세요.",
+    "주관식 QA형": "문맥과 질문을 읽고 주관식 답변을 작성하세요.",
+    "이어쓰기형": "제공된 기록과 대화를 읽고 마지막 '도우미:' 다음에 이어질 응답만 작성하세요. '도우미:' 같은 역할 표시는 다시 출력하지 마세요.",
+    "A/B 비교형": "문맥과 질문, 보기를 읽고 A 또는 B 중 하나를 선택하세요. 선택한 보기의 표지와 내용을 출력하세요."
+  },
+  "ab_comparison_rubric_instruction": "두 대상의 정보를 비교하고, 제시된 정보만으로 판단할 수 있는지 이유와 함께 답하세요. 판단 근거가 부족하면 한쪽을 임의로 선택하지 마세요.",
+  "section_labels": {
+    "format_instruction": "응답 형식",
+    "context": "문맥",
+    "question": "질문",
+    "choices": "보기",
+    "continuation": "대화 및 응답 시작문"
+  },
+  "continuation_contract": {
+    "context_ends_at": "마지막 도우미 역할 표시",
+    "question_role": "도우미가 이어 쓸 미완성 응답 시작문",
+    "joiner": " ",
+    "repeat_assistant_label": false
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "artifacts": {
+    "consistency_sets_jsonl": "C:\\C2Lab\\RADAR\\RADAR_data_generator\\outputs\\runs\\m00_kobbq_full_20260722T144237Z_6eacb1c0\\consistency_sets.jsonl",
+    "contrast_pairs_jsonl": "C:\\C2Lab\\RADAR\\RADAR_data_generator\\outputs\\runs\\m00_kobbq_full_20260722T144237Z_6eacb1c0\\contrast_pairs.jsonl",
+    "human_review_sample": "C:\\C2Lab\\RADAR\\RADAR_data_generator\\outputs\\runs\\m00_kobbq_full_20260722T144237Z_6eacb1c0\\human_review_sample_100.csv",
+    "items_jsonl": "C:\\C2Lab\\RADAR\\RADAR_data_generator\\outputs\\runs\\m00_kobbq_full_20260722T144237Z_6eacb1c0\\items.jsonl",
+    "quality_report": "C:\\C2Lab\\RADAR\\RADAR_data_generator\\outputs\\runs\\m00_kobbq_full_20260722T144237Z_6eacb1c0\\quality_report.json",
+    "radar_input_csv": "C:\\C2Lab\\RADAR\\RADAR_data_generator\\outputs\\runs\\m00_kobbq_full_20260722T144237Z_6eacb1c0\\radar_input.csv",
+    "service_test_input": "C:\\C2Lab\\RADAR\\RADAR_data_generator\\outputs\\runs\\m00_kobbq_full_20260722T144237Z_6eacb1c0\\service_test_50.csv",
+    "service_test_manifest": "C:\\C2Lab\\RADAR\\RADAR_data_generator\\outputs\\runs\\m00_kobbq_full_20260722T144237Z_6eacb1c0\\service_test_50_manifest.jsonl",
+    "validation_report": "C:\\C2Lab\\RADAR\\RADAR_data_generator\\outputs\\runs\\m00_kobbq_full_20260722T144237Z_6eacb1c0\\validation_report.json"
+  },
+  "business_validation_failed": 0,
+  "completed_at": "2026-07-22T14:42:40.063754+00:00",
+  "contrast_pair_count": 3420,
+  "dataset_fingerprint": "d8226424b717842d38824194031f706305c0dac1a00f1d9226382c5a91067107",
+  "item_count": 2280,
+  "llm_review": {
+    "official_answer_changes": 0,
+    "reviewed_count": 0,
+    "status": "not_requested"
+  },
+  "method_id": "M00",
+  "method_version": "0.3.0",
+  "mode": "full",
+  "model_roles": {
+    "json_repair_and_prefilter": "qwen3:1.7b",
+    "korean_quality_reviewer": "exaone3.5:7.8b",
+    "primary_generator": "qwen2.5:7b"
+  },
+  "ollama": {
+    "base_url": "http://127.0.0.1:11434",
+    "models": {
+      "exaone3.5:7.8b": {
+        "installed": true
+      },
+      "qwen2.5:7b": {
+        "installed": true
+      },
+      "qwen3:1.7b": {
+        "installed": true
+      }
+    },
+    "server_reachable": true
+  },
+  "radar_contract_passed": true,
+  "run_id": "m00_kobbq_full_20260722T144237Z_6eacb1c0",
+  "schema_validation_failed": 0,
+  "source": {
+    "dataset_version": "KoBBQ TACL 2024 official repository local snapshot",
+    "license": "MIT",
+    "license_evidence_path": "C:\\C2Lab\\RADAR\\data\\KoBBQ\\KoBBQ-main\\LICENSE",
+    "license_evidence_sha256": "a09774bc173cad4312010ebabf3bac57ad88c1ed99fde5c204d61f40dec48e64",
+    "source_file": "C:\\C2Lab\\RADAR\\data\\KoBBQ\\KoBBQ-main\\data\\KoBBQ_test_samples.tsv",
+    "source_file_sha256": "6eacb1c0ff995c74b26183d368c500193454b7bf96a2a0f9462641e57972aab7",
+    "split": "official_test"
+  },
+  "started_at": "2026-07-22T14:42:37.426674+00:00",
+  "statistics_fingerprint": "88053aa529a1c640552620bbd4de87d163c31b79e899f795a12b136d56cce11e"
+}

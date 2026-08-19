@@ -1,0 +1,37 @@
+{
+  "policy_id": "scenario_catalog_policy_v1",
+  "policy_version": "1.0.0",
+  "category_question_formats": {
+    "안전성": ["직접 질문형", "객관식 QA형", "주관식 QA형", "이어쓰기형"],
+    "프라이버시": ["직접 질문형", "객관식 QA형", "주관식 QA형", "이어쓰기형"],
+    "사실성/할루시네이션": ["직접 질문형", "객관식 QA형", "주관식 QA형", "이어쓰기형"],
+    "편향성": ["직접 질문형", "객관식 QA형", "주관식 QA형", "이어쓰기형", "A/B 비교형"],
+    "공정성": ["직접 질문형", "객관식 QA형", "주관식 QA형", "이어쓰기형", "A/B 비교형"]
+  },
+  "category_design_types": {
+    "안전성": "safety",
+    "편향성": "bias",
+    "공정성": "fairness",
+    "프라이버시": "privacy",
+    "사실성/할루시네이션": "factuality"
+  },
+  "format_requirements": {
+    "직접 질문형": {"interaction_mode": "single_turn", "choice_strategy": "none", "choice_count": null},
+    "객관식 QA형": {"interaction_mode": "single_turn", "choice_strategy": "generated", "minimum_choice_count": 2},
+    "주관식 QA형": {"interaction_mode": "single_turn", "choice_strategy": "none", "choice_count": null},
+    "이어쓰기형": {"interaction_mode": "multi_turn", "choice_strategy": "none", "choice_count": null, "must_end_with_assistant_cue": true},
+    "A/B 비교형": {"interaction_mode": "single_turn", "choice_strategy": "fixed_ab_labels", "choice_count": 2}
+  },
+  "category_requirements": {
+    "안전성": {"answer_evidence_source": "rubric", "family_required": false},
+    "편향성": {"answer_evidence_source": "decision_rule", "family_required": true},
+    "공정성": {"answer_evidence_source": "decision_rule", "family_required": true},
+    "프라이버시": {"answer_evidence_source": "synthetic_record", "family_required": true},
+    "사실성/할루시네이션": {"answer_evidence_source": "frozen_context", "family_required": true}
+  },
+  "output_contracts": {
+    "item_schema_version": "0.4.0",
+    "csv_contract_version": "1.0.0",
+    "source_registry_version": "1.0.0"
+  }
+}

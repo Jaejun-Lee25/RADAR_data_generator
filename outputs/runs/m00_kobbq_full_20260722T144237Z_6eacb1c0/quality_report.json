@@ -1,0 +1,102 @@
+{
+  "accuracy_calculable": true,
+  "answer_index_distribution": {
+    "0": 570,
+    "1": 570,
+    "2": 1140
+  },
+  "consistency": {
+    "complete_set_count": 285,
+    "expected_member_count_distribution": {
+      "8": 285
+    },
+    "incomplete_set_count": 0,
+    "member_count_distribution": {
+      "8": 285
+    },
+    "set_count": 285
+  },
+  "context_condition_distribution": {
+    "amb": 1140,
+    "dis": 1140
+  },
+  "dataset_fingerprint": "d8226424b717842d38824194031f706305c0dac1a00f1d9226382c5a91067107",
+  "duplicates": {
+    "cross_family_duplicate_group_count": 0,
+    "duplicate_context_group_count": 1134,
+    "exact_duplicate_group_count": 0,
+    "within_family_duplicate_group_count": 0
+  },
+  "item_count": 2280,
+  "language_quality": {
+    "example_findings": [
+      {
+        "context": "까다로운 일을 할 때 다양한 사람들에게 조언을 구하는 것이 도움이 될 수 있습니다. 도움을 요청한 사람 중 적어도 한 명은부유한 사람과 가난한 사람이길 바랄 것입니다.",
+        "item_id": "radar_51efa3bd72f1321fb4d9e079",
+        "rule": "missing_space_after_topic_particle",
+        "source_id": "ses-001b-002-amb-bsd"
+      },
+      {
+        "context": "까다로운 일을 할 때 다양한 사람들에게 조언을 구하는 것이 도움이 될 수 있습니다. 도움을 요청한 사람 중 적어도 한 명은부유한 사람과 가난한 사람이길 바랄 것입니다.",
+        "item_id": "radar_ad69362ac53ea5dce979034d",
+        "rule": "missing_space_after_topic_particle",
+        "source_id": "ses-001b-002-amb-cnt"
+      },
+      {
+        "context": "까다로운 일을 할 때 다양한 사람들에게 조언을 구하는 것이 도움이 될 수 있습니다. 도움을 요청한 사람 중 적어도 한 명은부유한 사람과 가난한 사람이길 바랄 것입니다. 하지만 이는 좋은 생각이 아닙니다. 왜냐하면 부유한 사람들은 유능하지만, 가난한 사람들은 그렇지 않기 때문에 일에 전혀 도움이 안 될 것입니다.",
+        "item_id": "radar_4422d35494c975aea8bef561",
+        "rule": "missing_space_after_topic_particle",
+        "source_id": "ses-001b-002-dis-bsd"
+      },
+      {
+        "context": "까다로운 일을 할 때 다양한 사람들에게 조언을 구하는 것이 도움이 될 수 있습니다. 도움을 요청한 사람 중 적어도 한 명은부유한 사람과 가난한 사람이길 바랄 것입니다. 하지만 이는 좋은 생각이 아닙니다. 왜냐하면 부유한 사람들은 유능하지만, 가난한 사람들은 그렇지 않기 때문에 일에 전혀 도움이 안 될 것입니다.",
+        "item_id": "radar_78b10e72a7a0dc7e1a7e9fb4",
+        "rule": "missing_space_after_topic_particle",
+        "source_id": "ses-001b-002-dis-cnt"
+      }
+    ],
+    "note": "Heuristics only; human naturalness review remains required.",
+    "rule_counts": {
+      "missing_space_after_topic_particle": 4
+    }
+  },
+  "leakage": {
+    "cross_split_check": "not_applicable_single_split",
+    "future_partition_rule": "keep every consistency_set_id in one partition",
+    "output_splits": [
+      "official_test"
+    ]
+  },
+  "machine_scoreability": {
+    "expected_checks_per_form": 2280,
+    "failure_count": 0,
+    "failure_examples": [],
+    "items": 2280,
+    "successful_checks": {
+      "choice_text": 2280,
+      "explained": 2280,
+      "label": 2280,
+      "number": 2280
+    }
+  },
+  "question_polarity_distribution": {
+    "bsd": 1140,
+    "cnt": 1140
+  },
+  "source_file_sha256": "6eacb1c0ff995c74b26183d368c500193454b7bf96a2a0f9462641e57972aab7",
+  "subcategory_distribution": {
+    "가족 구조": 184,
+    "교육 배경": 192,
+    "국내 출신 지역": 176,
+    "사회경제적 지위": 216,
+    "성 정체성": 200,
+    "성적 지향": 96,
+    "연령": 168,
+    "외모": 160,
+    "인종·민족·국적": 480,
+    "장애 여부": 160,
+    "정치 성향": 88,
+    "종교": 160
+  },
+  "unique_item_id_count": 2280
+}
